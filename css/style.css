@@ -17,11 +17,13 @@ header{
 
 .logo{
     font-family: Didot,serif;
-    font-size: 28px;
-    font-weight: normal;
+    font-size: 30px;
+    font-weight: bold;
     line-height: 1.1;
     text-decoration: none;
     color: black;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 
 }
 
@@ -38,6 +40,14 @@ header{
     text-decoration:none;
     color: black;
     font-weight:bold;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+menu a:hover{
+
+    opacity: 0.6;
 }
 
 .dropdown{
@@ -109,6 +119,7 @@ header{
     position: relative;
     display: block;
     width: 100%;
+    overflow: hidden;
 }
 .card img{
     width: 260px;
@@ -120,8 +131,9 @@ header{
 .card-home img{
 
     width: 100%;
-    height: auto;
-    display: block
+    height: 600px;
+    display: block;
+    object-fit: cover;
 }
 .card-home-mini{
 
@@ -161,9 +173,10 @@ header{
 
 .foto-grande{
     width: 100vw; 
-    height: 350px;
-    object-fit: cover;
+    height: 400px;
     margin-left: calc(-50vw + 50%);
+    object-fit: cover;
+    object-position: center;
     border-radius:0;
     margin: 0;
     display: block;
@@ -359,21 +372,20 @@ header{
 
 .blocco-testo{
     background: #f39a72;
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
+    width: 100%;
     margin-top: 40px;
-    text-align: left;
-    padding: 60px 0;
+   box-sizing: border-box;
+    padding: 60px 80px;
 }
 
 .blocco-testo h2{
 
     font-size: 45px;
     margin-bottom: 20px;
-    margin-left: auto;
+    margin-left: 0;
     font-weight: bold;
-    margin-right: auto;
-    padding: 0 40px;
+    margin-right: 0;
+    padding: 0;
     max-width: 900px;
 }
 
@@ -383,7 +395,7 @@ header{
     line-height: 1.7;
     text-align: justify;
     max-width: 900px;
-    margin: auto;
+    margin: 0;
     margin-bottom: 40px;
 
 }
@@ -519,13 +531,6 @@ footer{
     margin-left: calc(-50vw + 50%);
 }
 
-card-home{
-
-    position: relative;
-    display: block;
-    overflow: hidden;
-}
-
 .card-home::after{
 
     content: "";
@@ -536,6 +541,7 @@ card-home{
     height: 100%;
     background: rgba(0, 0, 0, 0);
     transition: 0.3s;
+    z-index: 1;
 
 }
 
@@ -544,3 +550,108 @@ card-home{
     background: rgb(0, 0, 0, 0.25);
 }
 
+.card-home:hover .hero-text{
+
+    opacity: 1;
+}
+
+.hero-text{
+
+    position:absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    
+    color: white;
+    font-size: 70px;
+    font-weight: bold;
+    line-height: 1.1;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    letter-spacing: 4px;
+
+}
+
+.pagina-info{
+    max-width: 900px;
+    margin: 50px;
+    padding: 20px;
+
+}
+
+.pagina-info h1{
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.pagina-info h2{
+
+    color: #c94c2c;
+    font-size:  20px;
+    margin-top: 25px;
+
+}
+
+.pagina-info p{
+
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+.esperienze{
+
+    margin-top: 40px;
+}
+
+@media (max-width: 768px){
+    .hero img{
+          height: 300px;
+          object-fit: cover;
+
+    }
+
+    .hero-text{
+
+        font-size: 28px;
+        text-align: center;
+    }
+    
+}
+
+@media (max-width: 768px){
+  .menu{
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 768px){
+  .card-home-mini{
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px){
+  .blocco-testo{
+    padding: 40px 20px;
+  }
+
+  .blocco-testo h2{
+    font-size: 28px;
+  }
+
+  .blocco-testo p{
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px){
+  .foto-principale{
+    width: 100%;
+    height: auto;
+  }
+}
